@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card p-4">
+      <!-- Header -->
+      <div class="text-center mb-4">
+        <div style="font-size: 3.5rem; color: var(--primary-cyan); margin-bottom: 15px;">
+          <i class="bi bi-shield-lock-fill"></i>
+        </div>
+        <h4 style="margin: 0; color: var(--primary-cyan);">Login Sistem</h4>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 8px;">
+          <i class="bi bi-info-circle"></i> Masukkan kredensial Anda untuk mengakses sistem
+        </p>
+      </div>
+
+      <!-- Form Login -->
+      <form method="POST" action="{{ url_for('login') }}">
+        <div class="mb-4">
+          <label class="form-label">
+            <i class="bi bi-person-fill"></i> Username
+          </label>
+          <input type="text" class="form-control" name="username" 
+                 placeholder="Masukkan username" required autofocus
+                 style="font-size: 1rem;">
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label">
+            <i class="bi bi-key-fill"></i> Password
+          </label>
+          <input type="password" class="form-control" name="password" 
+                 placeholder="Masukkan password" required
+                 style="font-size: 1rem;">
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mt-3" style="padding: 12px; font-size: 1.05rem;">
+          <i class="bi bi-box-arrow-in-right"></i> Login
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div style="margin: 25px 0; text-align: center; position: relative;">
+        <hr style="border-color: var(--border-color);">
+        <span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(30, 41, 59, 0.8); padding: 0 15px; color: var(--text-secondary); font-size: 0.85rem;">
+          atau
+        </span>
+      </div>
+
+      <!-- Link Register -->
+      <div class="text-center">
+        <small style="color: var(--text-secondary);">
+          Belum punya akun? 
+          <a href="{{ url_for('register') }}" style="color: var(--primary-cyan); text-decoration: none; font-weight: 600;">
+            Daftar disini
+          </a>
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Login page specific styles */
+  .form-control:focus {
+    transform: translateX(3px);
+  }
+  
+  .btn-primary {
+    transition: all 0.3s ease;
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 217, 255, 0.4);
+  }
+</style>
+{% endblock %}

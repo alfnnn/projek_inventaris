@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4 shadow-sm rounded-3">
+  <!-- Header -->
+  <div class="mb-4" style="border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
+    <h4 style="margin: 0;">
+      <i class="bi bi-plus-circle-fill"></i> Tambah Item Baru
+    </h4>
+    <p style="margin: 5px 0 0 0; color: var(--text-secondary); font-size: 0.9rem;">
+      <i class="bi bi-info-circle"></i> Masukkan data barang baru ke dalam database
+    </p>
+  </div>
+
+  <form method="POST">
+    <!-- Nama Barang -->
+    <div class="mb-4">
+      <label class="form-label">
+        <i class="bi bi-box-seam"></i> Nama Barang
+      </label>
+      <input type="text" class="form-control" name="nama_barang" 
+             placeholder="Contoh: Keyboard Mechanical RGB" required>
+    </div>
+
+    <!-- Kategori -->
+    <div class="mb-4">
+      <label class="form-label">
+        <i class="bi bi-tags-fill"></i> Kategori
+      </label>
+      <input type="text" class="form-control" name="kategori" 
+             placeholder="Contoh: Keyboard, Monitor, Router, Mouse" required>
+      <small style="color: var(--text-secondary); margin-top: 5px; display: block;">
+        Kategori untuk klasifikasi barang
+      </small>
+    </div>
+
+    <!-- Jumlah -->
+    <div class="mb-4">
+      <label class="form-label">
+        <i class="bi bi-123"></i> Jumlah Stok
+      </label>
+      <input type="number" class="form-control" name="jumlah" 
+             placeholder="Masukkan jumlah stok" required min="0">
+    </div>
+
+    <!-- Status -->
+    <div class="mb-4">
+      <label class="form-label">
+        <i class="bi bi-shield-check"></i> Status Kondisi
+      </label>
+      <select class="form-select" name="status">
+        <option value="Baik">✓ Baik - Kondisi Normal</option>
+        <option value="Rusak Ringan">⚠ Rusak Ringan - Perlu Perbaikan</option>
+        <option value="Rusak Berat">✗ Rusak Berat - Tidak Dapat Digunakan</option>
+      </select>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="d-flex justify-content-between mt-4" style="gap: 15px;">
+      <a href="/" class="btn btn-outline-danger" style="flex: 1;">
+        <i class="bi bi-x-circle"></i> Batal
+      </a>
+      <button type="submit" class="btn btn-primary" style="flex: 2;">
+        <i class="bi bi-save"></i> Simpan Data
+      </button>
+    </div>
+  </form>
+
+  <!-- Info Box -->
+  <div class="mt-4 p-3" style="background: rgba(0, 217, 255, 0.05); border: 1px solid rgba(0, 217, 255, 0.15); border-radius: 8px;">
+    <small style="color: var(--text-secondary);">
+      <i class="bi bi-lightbulb-fill" style="color: var(--accent-yellow);"></i>
+      <strong>Tips:</strong> Pastikan semua data telah diisi dengan benar sebelum menyimpan
+    </small>
+  </div>
+</div>
+
+<style>
+  /* Smooth form transitions */
+  .form-control:focus, .form-select:focus {
+    transform: translateX(3px);
+    transition: all 0.3s ease;
+  }
+</style>
+{% endblock %}

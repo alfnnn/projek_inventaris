@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4 shadow-sm rounded-3">
+  <!-- Header -->
+  <div class="mb-4" style="border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
+    <h4 style="margin: 0; color: var(--accent-yellow);">
+      <i class="bi bi-pencil-square"></i> Edit Data Item
+    </h4>
+    <p style="margin: 5px 0 0 0; color: var(--text-secondary); font-size: 0.9rem;">
+      <i class="bi bi-info-circle"></i> Modifikasi data barang ID: 
+      <span style="color: var(--primary-cyan); font-family: 'Rajdhani', monospace;">#{{ '%03d'|format(barang.id) }}</span>
+    </p>
+  </div>
+
+  <form method="POST">
+    <!-- Nama Barang -->
+    <div class="mb-4">
+      <label class="form-label">
+        <i class="bi bi-box-seam"></i> Nama Barang
+      </label>
+      <input type="text" class="form-control" name="nama_barang" 
+             value="{{ barang.nama_barang }}" required>
+    </div>
+
+    <!-- Kategori -->
+    <div class="mb-4">
+      <label class="form-label">
+        <i class="bi bi-tags-fill"></i> Kategori
+      </label>
+      <input type="text" class="form-control" name="kategori" 
+             value="{{ barang.kategori }}" required>
+    </div>
+
+    <!-- Jumlah -->
+    <div class="mb-4">
+      <label class="form-label">
+        <i class="bi bi-123"></i> Jumlah Stok
+      </label>
+      <input type="number" class="form-control" name="jumlah" 
+             value="{{ barang.jumlah }}" required min="0">
+      <small style="color: var(--text-secondary); margin-top: 5px; display: block;">
+        Nilai saat ini: <strong style="color: var(--accent-yellow);">{{ barang.jumlah }}</strong> unit
+      </small>
+    </div>
+
+    <!-- Status -->
+    <div class="mb-4">
+      <label class="form-label">
+        <i class="bi bi-shield-check"></i> Status Kondisi
+      </label>
+      <select class="form-select" name="status">
+        <option value="Baik" {% if barang.status == 'Baik' %}selected{% endif %}>
+          ✓ Baik - Kondisi Normal
+        </option>
+        <option value="Rusak Ringan" {% if barang.status == 'Rusak Ringan' %}selected{% endif %}>
+          ⚠ Rusak Ringan - Perlu Perbaikan
+        </option>
+        <option value="Rusak Berat" {% if barang.status == 'Rusak Berat' %}selected{% endif %}>
+          ✗ Rusak Berat - Tidak Dapat Digunakan
+        </option>
+      </select>
+      <small style="color: var(--text-secondary); margin-top: 5px; display: block;">
+        Status saat ini: 
+        {% if barang.status == 'Baik' %}
+          <span style="color: var(--accent-green);">✓ {{ barang.status }}</span>
+        {% elif barang.status == 'Rusak Ringan' %}
+          <span style="color: var(--accent-yellow);">⚠ {{ barang.status }}</span>
+        {% else %}
+          <span style="color: var(--primary-pink);">✗ {{ barang.status }}</span>
+        {% endif %}
+      </small>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="d-flex justify-content-between mt-4" style="gap: 15px;">
+      <a href="/" class="btn btn-outline-danger" style="flex: 1;">
+        <i class="bi bi-x-circle"></i> Batal
+      </a>
+      <button type="submit" class="btn btn-warning" style="flex: 2;">
+        <i class="bi bi-save"></i> Update Data
+      </button>
+    </div>
+  </form>
+
+  <!-- Warning Box -->
+  <div class="mt-4 p-3" style="background: rgba(251, 191, 36, 0.05); border: 1px solid rgba(251, 191, 36, 0.15); border-radius: 8px;">
+    <small style="color: var(--text-secondary);">
+      <i class="bi bi-exclamation-triangle-fill" style="color: var(--accent-yellow);"></i>
+      <strong>Peringatan:</strong> Perubahan akan langsung tersimpan ke database setelah tombol Update ditekan
+    </small>
+  </div>
+</div>
+
+<style>
+  /* Smooth form transitions */
+  .form-control:focus, .form-select:focus {
+    transform: translateX(3px);
+    transition: all 0.3s ease;
+  }
+</style>
+{% endblock %}

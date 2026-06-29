@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm p-4 rounded-3">
+  <!-- Header Section -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 style="margin: 0;">
+      <i class="bi bi-database-fill-gear"></i> Database Inventory
+      <span style="font-size: 0.7em; color: var(--primary-pink); margin-left: 10px; opacity: 0.8;">Secured</span>
+    </h4>
+    <a href="{{ url_for('tambah') }}" class="btn btn-primary">
+      <i class="bi bi-plus-circle-fill"></i> Tambah Item
+    </a>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="row mb-4">
+    <div class="col-md-4">
+      <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 10px; padding: 20px; text-align: center; transition: all 0.3s ease;">
+        <div style="color: var(--accent-green); font-size: 2.5rem; font-weight: bold; font-family: 'Rajdhani', sans-serif;">{{ barang|length }}</div>
+        <div style="color: var(--text-secondary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px;">Total Items</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div style="background: rgba(0, 217, 255, 0.08); border: 1px solid rgba(0, 217, 255, 0.3); border-radius: 10px; padding: 20px; text-align: center; transition: all 0.3s ease;">
+        <div style="color: var(--primary-cyan); font-size: 2.5rem; font-weight: bold; font-family: 'Rajdhani', sans-serif;">
+          {% set total = namespace(sum=0) %}
+          {% for b in barang %}
+            {% set total.sum = total.sum + b.jumlah %}
+          {% endfor %}
+          {{ total.sum }}
+        </div>
+        <div style="color: var(--text-secondary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px;">Total Quantity</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div style="background: rgba(147, 51, 234, 0.08); border: 1px solid rgba(147, 51, 234, 0.3); border-radius: 10px; padding: 20px; text-align: center; transition: all 0.3s ease;">
+        <div style="color: var(--primary-purple); font-size: 2.5rem; font-weight: bold; font-family: 'Rajdhani', sans-serif;">
+          {% set categories = barang|map(attribute='kategori')|unique|list %}
+          {{ categories|length }}
+        </div>
+        <div style="color: var(--text-secondary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px;">Categories</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Section -->
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th><i class="bi bi-hash"></i> ID</th>
+          <th><i class="bi bi-box-seam"></i> Nama Barang</th>
+          <th><i class="bi bi-tags-fill"></i> Kategori</th>
+          <th><i class="bi bi-123"></i> Jumlah</th>
+          <th><i class="bi bi-shield-check"></i> Status</th>
+          <th><i class="bi bi-gear-fill"></i> Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in barang %}
+        <tr data-id="{{ b.id }}">
+          <td style="font-family: 'Rajdhani', monospace; color: var(--primary-cyan);">
+            <strong>#{{ '%03d'|format(b.id) }}</strong>
+          </td>
+          <td>
+            <strong style="color: var(--text-primary);">{{ b.nama_barang }}</strong>
+          </td>
+          <td>
+            <span style="background: rgba(0, 217, 255, 0.08); padding: 5px 12px; border-radius: 6px; border: 1px solid rgba(0, 217, 255, 0.2); font-size: 0.85rem; color: var(--text-primary);">
+              {{ b.kategori }}
+            </span>
+          </td>
+          <td>
+            <span style="font-family: 'Rajdhani', monospace; color: var(--accent-yellow); font-weight: 600; font-size: 1.1rem;">
+              {{ b.jumlah }}
+            </span>
+          </td>
+          <td>
+            {% if b.status == 'Baik' %}
+              <span class="badge bg-success">
+                <i class="bi bi-check-circle-fill"></i> {{ b.status }}
+              </span>
+            {% elif b.status == 'Rusak Ringan' %}
+              <span class="badge bg-warning">
+                <i class="bi bi-exclamation-triangle-fill"></i> {{ b.status }}
+              </span>
+            {% else %}
+              <span class="badge bg-danger">
+                <i class="bi bi-x-circle-fill"></i> {{ b.status }}
+              </span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="btn-group" role="group">
+              <a href="{{ url_for('edit', id=b.id) }}" class="btn btn-sm btn-outline-success" title="Edit">
+                <i class="bi bi-pencil-square"></i>
+              </a>
+              <a href="{{ url_for('hapus', id=b.id) }}" class="btn btn-sm btn-outline-danger" 
+                 onclick="return confirm('⚠️ PERINGATAN! Yakin ingin menghapus data ini dari database?')" title="Delete">
+                <i class="bi bi-trash3-fill"></i>
+              </a>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="6" class="text-center" style="padding: 40px; color: rgba(255,255,255,0.5);">
+            <i class="bi bi-inbox" style="font-size: 3rem; display: block; margin-bottom: 10px;"></i>
+            <strong>DATABASE KOSONG</strong><br>
+            <small>Belum ada data barang dalam sistem</small>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Footer Info -->
+  <div class="mt-3" style="text-align: center; color: var(--text-secondary); font-size: 0.85rem;">
+    <i class="bi bi-info-circle"></i> Sistem diperbarui secara real-time | 
+    <span style="color: var(--primary-cyan);">Database Status: </span>
+    <span style="color: var(--accent-green);">Active</span>
+  </div>
+</div>
+
+<style>
+  /* Smooth hover effects */
+  .btn-group .btn:hover {
+    transform: translateY(-2px);
+  }
+  
+  /* Stats card hover */
+  .row .col-md-4 > div:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  }
+</style>
+{% endblock %}
